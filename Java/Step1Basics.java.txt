@@ -1,0 +1,35 @@
+import java.util.*;
+import java.util.stream.Collectors;
+
+public class Step1Basics
+{
+    public static void main(String[] args)
+    {
+        List<Integer> numbers = Arrays.asList(5,12,8,20,3,15);
+
+        numbers.forEach(n-> System.out.print(n + " "));
+        System.out.println();
+
+        List<Integer> bigNumbers = numbers.stream()
+                .filter(n->n>10)
+                .collect(Collectors.toList());
+        System.out.println("Filtered (>10): " +bigNumbers);
+
+        List<Integer> doubled = numbers.stream()
+                .filter(n->n>10)
+                .map(n->n*2)
+                .collect(Collectors.toList());
+        System.out.println("Doubled (>10): " +doubled);
+
+        Optional<Integer> firstBig = numbers.stream()
+                .filter(n->n>50)
+                .findFirst();
+
+        int answer = firstBig.orElse(-1);
+        System.out.println("First >50 (or -1): " +answer);
+
+
+    }
+
+
+}
